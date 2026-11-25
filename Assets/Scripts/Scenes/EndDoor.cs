@@ -12,8 +12,11 @@ public class EndDoor : MonoBehaviour
     [SerializeField] private TextMeshProUGUI embersDepositedCount;
     [SerializeField] private EndDoorNPC endDoorNPC;
     [SerializeField] private GameObject offeringButton;
+    [SerializeField] private GameObject enterButton;
     [SerializeField] private Image doorImage;
     [SerializeField] private Sprite openedDoor;
+    [SerializeField] private string endingSceneName;
+    [SerializeField] private Color endingFadeColor;
     [SerializeField] private ParticleSystem particles;
     private EventSystem _eventSystem;
     
@@ -26,6 +29,7 @@ public class EndDoor : MonoBehaviour
         _eventSystem = EventSystem.current;
         
         offeringButton.SetActive(false);
+        enterButton.SetActive(false);
 
         endDoorNPC.OnStoppedTalking += ShowOfferingButton;
         
@@ -61,6 +65,16 @@ public class EndDoor : MonoBehaviour
         offeringButton.SetActive(false);
     }
 
+    public void GoToRealEnding()
+    {
+        SceneManagement.SwapScene(endingSceneName, 1f, 0.5f, endingFadeColor);
+    }
+
+    public void Save(ref GameSaveData data)
+    {
+        data.embersDeposited = _embersDeposited;
+    }
+    
     private IEnumerator EnableButtonAfterDelay()
     {
         yield return new WaitForSeconds(0.2f);
@@ -68,14 +82,12 @@ public class EndDoor : MonoBehaviour
         _eventSystem.SetSelectedGameObject(offeringButton);
     }
 
-    public void Save(ref GameSaveData data)
-    {
-        data.embersDeposited = _embersDeposited;
-    }
-
     private IEnumerator OpenDoorAfterDelay()
     {
         yield return new WaitForSeconds(1f);
         doorImage.sprite = openedDoor;
+        yield return new WaitForSeconds(0.5f);
+        _eventSystem.SetSelectedGameObject(enterButton);
+        enterButton.SetActive(true);
     }
 }

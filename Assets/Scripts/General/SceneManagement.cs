@@ -11,7 +11,7 @@ public class SceneManagement : MonoBehaviour
     [SerializeField] AudioManager audioManagerPrefab;
     
     public static SceneManagement Instance { get; private set; }
-    
+
     private void Awake()
     {
         // ensure only one instance of the inventory manager exists globally
@@ -43,25 +43,27 @@ public class SceneManagement : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    public static void SwapScene(string sceneName)
+    public static void SwapScene(string sceneName, float fadeInSpeed = 0f, float fadeOutSpeed = 0f, Color fadeOutColor = default)
     {
-        Instance.StartCoroutine(Instance.FadeOutThenChangeScene(sceneName));
+        Instance.StartCoroutine(Instance.FadeOutThenChangeScene(sceneName, fadeInSpeed, fadeOutSpeed, fadeOutColor));
     }
 
-    private IEnumerator FadeOutThenChangeScene(string sceneName)
+    private IEnumerator FadeOutThenChangeScene(string sceneName, float fadeInSpeed = 0f, float fadeOutSpeed = 0f, Color fadeOutColor = default)
     {
-        SceneFadeManager.Instance.StartFadingOut();
+        fadeOutColor = fadeOutColor == default ? Color.pink : fadeOutColor;
+     
+        SceneFadeManager.Instance.StartFadingIn(fadeInSpeed, fadeOutSpeed, fadeOutColor);
         
-        while (SceneFadeManager.Instance.IsFadingOut) 
+        while (SceneFadeManager.Instance.IsFadingIn) 
         {
             yield return null;
         }
-        
+
         SceneManager.LoadScene(sceneName);
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        SceneFadeManager.Instance.StartFadingIn();
+        SceneFadeManager.Instance.StartFadingOut();
     }
 }

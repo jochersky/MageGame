@@ -41,6 +41,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TransitionArea2.unity
     guid: e555a0f27a99e9d41a3e3ee98f4296e6
+  - enabled: 1
+    path: Assets/Scenes/EndDoorScene.unity
+    guid: 4a96a4250ce1e9d42bf547d492139250
+  - enabled: 1
+    path: Assets/Scenes/TrueEndingScene.unity
+    guid: 684812c94fa8a3949b2be964f0060b84
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

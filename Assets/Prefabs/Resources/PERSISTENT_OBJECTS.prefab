@@ -109,7 +109,10 @@ MonoBehaviour:
   fadeOutImage: {fileID: 2370474192944880690}
   fadeOutSpeed: 2
   fadeInSpeed: 2
+  defaultFadeOutSpeed: 2
+  defaultFadeInSpeed: 2
   fadeOutColor: {r: 0.123, g: 0.09091305, b: 0.112304345, a: 1}
+  defaultFadeOutColor: {r: 0.121568635, g: 0.09019608, b: 0.1137255, a: 1}
 --- !u!1 &2849388886692957785
 GameObject:
   m_ObjectHideFlags: 0

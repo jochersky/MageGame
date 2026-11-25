@@ -5,10 +5,12 @@ using UnityEngine.UI;
 public class SceneFadeManager : MonoBehaviour
 {
     [SerializeField] private Image fadeOutImage;
-    [Range(0.1f, 10f), SerializeField] private float fadeOutSpeed = 5f;
-    [Range(0.1f, 10f), SerializeField] private float fadeInSpeed = 5f;
-
-    [SerializeField] private Color fadeOutColor;
+    [Range(0.1f, 10f), SerializeField] private float defaultFadeOutSpeed = 5f;
+    [Range(0.1f, 10f), SerializeField] private float defaultFadeInSpeed = 5f;
+    private float _currFadeOutSpeed;
+    private float _currFadeInSpeed;
+    [SerializeField] private Color defaultFadeOutColor;
+    public Color _currFadeOutColor;
     
     public bool IsFadingOut { get; private set; }
     public bool IsFadingIn { get; private set; }
@@ -23,18 +25,22 @@ public class SceneFadeManager : MonoBehaviour
             return;
         }
         Instance = this;
+        
+        _currFadeOutSpeed = defaultFadeOutSpeed;
+        _currFadeInSpeed = defaultFadeInSpeed;
 
-        fadeOutColor.a = 0f;
+        _currFadeOutColor = defaultFadeOutColor;
+        fadeOutImage.color = _currFadeOutColor;
     }
 
     private void Update()
     {
         if (IsFadingOut)
         {
-            if (fadeOutImage.color.a < 1f)
+            if (_currFadeOutColor.a > 0f)
             {
-                fadeOutColor.a += Time.deltaTime * fadeOutSpeed;
-                fadeOutImage.color = fadeOutColor;
+                _currFadeOutColor.a -= Time.deltaTime * _currFadeOutSpeed;
+                fadeOutImage.color = _currFadeOutColor;
             }
             else
             {
@@ -44,10 +50,10 @@ public class SceneFadeManager : MonoBehaviour
 
         if (IsFadingIn)
         {
-            if (fadeOutImage.color.a > 0f)
+            if (_currFadeOutColor.a < 1f)
             {
-                fadeOutColor.a -= Time.deltaTime * fadeInSpeed;
-                fadeOutImage.color = fadeOutColor;
+                _currFadeOutColor.a += Time.deltaTime * _currFadeInSpeed;
+                fadeOutImage.color = _currFadeOutColor;
             }
             else
             {
@@ -56,17 +62,19 @@ public class SceneFadeManager : MonoBehaviour
         }
     }
 
-    public void StartFadingOut()
+    public void StartFadingIn(float newFadeOutSpeed, float newFadeInSpeed, Color newFadeOutColor)
     {
-        fadeOutImage.color = fadeOutColor;
-        IsFadingOut = true;
+        _currFadeOutColor = newFadeOutColor == Color.pink ? defaultFadeOutColor : newFadeOutColor;
+        _currFadeInSpeed = newFadeInSpeed == 0f ? defaultFadeInSpeed : newFadeInSpeed;
+        _currFadeOutSpeed = newFadeOutSpeed == 0f ? defaultFadeOutSpeed : newFadeOutSpeed;
+        _currFadeOutColor.a = 0;
+        IsFadingIn = true;
     }
 
-    public void StartFadingIn()
+    public void StartFadingOut()
     {
-        if (fadeOutImage.color.a < 1f) return; 
+        if (fadeOutImage.color.a < 1f) return;
         
-        fadeOutImage.color = fadeOutColor;
-        IsFadingIn = true;
+        IsFadingOut = true;
     }
 }
