@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject listItemPrefab;
     [Header("Settings")] 
     [SerializeField] private bool recordTimeInScene = true;
+    [SerializeField] private bool recordSuccessfulRun;
+    [SerializeField] private bool recordTrueSuccessfulRun;
     [Header("Debugging")]
     [SerializeField] private bool debug;
     [SerializeField] private GameObject debugPlayerObject;
@@ -232,7 +234,7 @@ public class GameManager : MonoBehaviour
         SaveSystem.Load();
     }
 
-    public void Save(ref GameSaveData data)
+    public void Save(ref SessionData data, ref GameSaveData gameSaveData)
     {
         data.characterType = CharacterType;
         data.enemiesSlain = _enemiesSlain;
@@ -245,20 +247,30 @@ public class GameManager : MonoBehaviour
             data.runSeed = _mapGenerator.Seed;
         }
         if (recordTimeInScene) data.runTime += Time.time - _runTime;
+        if (recordSuccessfulRun)
+        {
+            recordSuccessfulRun = false;
+            gameSaveData.successfulRuns++;
+        }
+        if (recordTrueSuccessfulRun)
+        {
+            recordTrueSuccessfulRun = false;
+            gameSaveData.trueSuccessfulRuns++;
+        }
     }
 
     public void Load(ref SaveSystem.SaveData data)
     {
-        CharacterType = data.gameSaveData.characterType;
-        _enemiesSlain = data.gameSaveData.enemiesSlain;
-        _damageTaken = data.gameSaveData.damageTaken;
-        _moneyCollected = data.gameSaveData.moneyCollected;
-        _wishesMade = data.gameSaveData.wishesMade;
-        _runSeed = data.gameSaveData.runSeed;
-        _currentStage = data.gameSaveData.currentStage;
+        CharacterType = data.sessionData.characterType;
+        _enemiesSlain = data.sessionData.enemiesSlain;
+        _damageTaken = data.sessionData.damageTaken;
+        _moneyCollected = data.sessionData.moneyCollected;
+        _wishesMade = data.sessionData.wishesMade;
+        _runSeed = data.sessionData.runSeed;
+        _currentStage = data.sessionData.currentStage;
         // load for runTime unnecessary since it gets overridden to capture current time
         _emberStats[0] = data.playerData.emberAmt;
-        _emberStats[1] = data.gameSaveData.embersDeposited;
+        _emberStats[1] = data.sessionData.embersDeposited;
     }
 
     private void ConnectStatUpdates()
@@ -295,7 +307,7 @@ public enum CharacterType
 }
 
 [System.Serializable]
-public struct GameSaveData
+public struct SessionData
 {
     public CharacterType characterType;
     public string currentStage;
@@ -306,4 +318,11 @@ public struct GameSaveData
     public int moneyCollected;
     public int wishesMade;
     public int embersDeposited;
+}
+
+[System.Serializable]
+public struct GameSaveData
+{
+    public int successfulRuns;
+    public int trueSuccessfulRuns;
 }

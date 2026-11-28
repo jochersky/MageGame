@@ -12,9 +12,11 @@ public class EndDoor : MonoBehaviour
     [SerializeField] private TextMeshProUGUI embersDepositedCount;
     [SerializeField] private EndDoorNPC endDoorNPC;
     [SerializeField] private GameObject offeringButton;
+    [SerializeField] private GameObject endRunButton;
     [SerializeField] private GameObject enterButton;
     [SerializeField] private Image doorImage;
     [SerializeField] private Sprite openedDoor;
+    [SerializeField] private string postRunStatsScene;
     [SerializeField] private string endingSceneName;
     [SerializeField] private Color endingFadeColor;
     [SerializeField] private ParticleSystem particles;
@@ -45,7 +47,15 @@ public class EndDoor : MonoBehaviour
     private void ShowOfferingButton()
     {
         offeringButton.SetActive(true);
-        StartCoroutine(EnableButtonAfterDelay());
+        Button button = offeringButton.GetComponent<Button>();
+        StartCoroutine(EnableButtonAfterDelay(button));
+    }
+
+    public void ShowEndRunButton()
+    {
+        endRunButton.SetActive(true);
+        Button button = endRunButton.GetComponent<Button>();
+        StartCoroutine(EnableButtonAfterDelay(button));
     }
     
     public void UpdateEmberTotal()
@@ -70,16 +80,21 @@ public class EndDoor : MonoBehaviour
         SceneManagement.SwapScene(endingSceneName, 1f, 0.5f, endingFadeColor);
     }
 
-    public void Save(ref GameSaveData data)
+    public void GoToPostRunStats()
+    {
+        SceneManagement.SwapScene(postRunStatsScene, 1f, 0.5f, endingFadeColor);
+    }
+
+    public void Save(ref SessionData data)
     {
         data.embersDeposited = _embersDeposited;
     }
     
-    private IEnumerator EnableButtonAfterDelay()
+    private IEnumerator EnableButtonAfterDelay(Button button)
     {
         yield return new WaitForSeconds(0.2f);
-        offeringButton.GetComponent<Button>().interactable = true;
-        _eventSystem.SetSelectedGameObject(offeringButton);
+        button.interactable = true;
+        _eventSystem.SetSelectedGameObject(button.gameObject);
     }
 
     private IEnumerator OpenDoorAfterDelay()

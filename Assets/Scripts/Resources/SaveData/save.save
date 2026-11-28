@@ -1,39 +1,43 @@
 {
-    "gameSaveData": {
-        "characterType": 3,
-        "currentStage": "1",
-        "runSeed": 426169970,
-        "runTime": 130.18995666503907,
-        "enemiesSlain": 1,
-        "damageTaken": 8,
-        "moneyCollected": 9,
+    "sessionData": {
+        "characterType": 0,
+        "currentStage": "",
+        "runSeed": 0,
+        "runTime": 0.0,
+        "enemiesSlain": 0,
+        "damageTaken": 0,
+        "moneyCollected": 0,
         "wishesMade": 0,
-        "embersDeposited": 155031
+        "embersDeposited": 0
     },
     "playerData": {
-        "healthAmt": 1,
-        "manaAmt": 75,
-        "moneyAmt": 8,
-        "emberAmt": 5001,
+        "healthAmt": 0,
+        "manaAmt": 0,
+        "moneyAmt": 0,
+        "emberAmt": 0,
         "healthWishCount": 0,
         "manaWishCount": 0
     },
     "inventoryData": {
         "spells": [],
         "equippedSpell1": {
-            "name": "Feathery Dive"
+            "name": ""
         },
         "equippedSpell2": {
-            "name": "World Aflame"
+            "name": ""
         },
         "consumables": [],
         "equippedConsumable1": {
-            "name": "Bomb",
+            "name": "",
             "count": 0
         },
         "equippedConsumable2": {
-            "name": "Rope",
+            "name": "",
             "count": 0
         }
+    },
+    "gameSaveData": {
+        "successfulRuns": 5,
+        "trueSuccessfulRuns": 0
     }
 }

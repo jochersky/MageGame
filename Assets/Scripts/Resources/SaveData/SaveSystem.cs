@@ -14,9 +14,10 @@ public class SaveSystem
     [System.Serializable]
     public struct SaveData
     {
-        public GameSaveData gameSaveData;
+        public SessionData sessionData;
         public PlayerSaveData playerData;
         public InventorySaveData inventoryData;
+        public GameSaveData gameSaveData;
     }
 
     public static string SaveFileName()
@@ -40,9 +41,9 @@ public class SaveSystem
     {
         if (GameManager.Instance)
         {
-            GameManager.Instance.Save(ref _saveData.gameSaveData); 
+            GameManager.Instance.Save(ref _saveData.sessionData, ref _saveData.gameSaveData); 
             if (GameManager.Instance.Player) GameManager.Instance.Player.Save(ref _saveData.playerData);
-            if (GameManager.Instance.EndDoor) GameManager.Instance.EndDoor.Save(ref _saveData.gameSaveData);
+            if (GameManager.Instance.EndDoor) GameManager.Instance.EndDoor.Save(ref _saveData.sessionData);
         }
         if (InventoryManager.Instance) InventoryManager.Instance.Save(ref _saveData.inventoryData);
     }

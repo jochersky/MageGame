@@ -52,7 +52,7 @@ public class PostRunStatsMenuUI : MonoBehaviour
 
     public void Load(ref SaveSystem.SaveData data)
     {
-        GameSaveData runData = data.gameSaveData;
+        SessionData runData = data.sessionData;
         
         mainStatsText.text = $"Stage: {runData.currentStage}   " +
                              $"Total Time: {GetFormattedTime(runData.runTime)}   " +
