@@ -12383,7 +12383,8 @@ MonoBehaviour:
   characterPortrait: {fileID: 1708785088502899515}
   characterNameText: {fileID: 5740337335831504455}
   spellsGrid: {fileID: 878177214024960470}
-  retryButton: {fileID: 4935879746421346621}
+  quickPlayButton: {fileID: 4935879746421346621}
+  mainMenuScene: MainMenu
   pyroPortrait: {fileID: 21300000, guid: da5bfeffdf5365c4f8995dc368019612, type: 3}
   houndPortrait: {fileID: 5946469008320576219, guid: 51197cbc8800ddd48980d99ce72573e2, type: 3}
   wardenPortrait: {fileID: 7863853797098850978, guid: 89c901d4bc437db439882d89d9abbbe2, type: 3}
@@ -13527,7 +13528,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2318317755505170214, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_Name
-      value: QuitButton
+      value: ReturnButton
       objectReference: {fileID: 0}
     - target: {fileID: 2408639248405204611, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_Pivot.x
@@ -13555,7 +13556,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2408639248405204611, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 245
+      value: 270
       objectReference: {fileID: 0}
     - target: {fileID: 2408639248405204611, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_SizeDelta.y
@@ -13591,7 +13592,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2408639248405204611, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 166.12144
+      value: 219
       objectReference: {fileID: 0}
     - target: {fileID: 2408639248405204611, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -13611,7 +13612,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4852124098384492853, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_text
-      value: Quit
+      value: Return
       objectReference: {fileID: 0}
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -13624,18 +13625,18 @@ PrefabInstance:
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 8931977004170062561}
+      objectReference: {fileID: 7689313139686747938}
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: QuitPressed
+      value: OnReturnPressed
       objectReference: {fileID: 0}
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: MenuButtons, Assembly-CSharp
+      value: PostRunStatsMenuUI, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -15960,7 +15961,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2318317755505170214, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_Name
-      value: RetryButton
+      value: QuickPlayButton
       objectReference: {fileID: 0}
     - target: {fileID: 2408639248405204611, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_Pivot.x
@@ -15988,7 +15989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2408639248405204611, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 245
+      value: 370
       objectReference: {fileID: 0}
     - target: {fileID: 2408639248405204611, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_SizeDelta.y
@@ -16024,7 +16025,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2408639248405204611, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -186
+      value: -166.99994
       objectReference: {fileID: 0}
     - target: {fileID: 2408639248405204611, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -16044,7 +16045,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4852124098384492853, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_text
-      value: Retry
+      value: Quick Play
       objectReference: {fileID: 0}
     - target: {fileID: 6349270451116411843, guid: 742c69bcd3bb5ac49bb7c4dcd304dcf5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size

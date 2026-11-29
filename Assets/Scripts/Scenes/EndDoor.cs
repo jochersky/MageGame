@@ -16,10 +16,10 @@ public class EndDoor : MonoBehaviour
     [SerializeField] private GameObject enterButton;
     [SerializeField] private Image doorImage;
     [SerializeField] private Sprite openedDoor;
-    [SerializeField] private string postRunStatsScene;
     [SerializeField] private string endingSceneName;
     [SerializeField] private Color endingFadeColor;
     [SerializeField] private ParticleSystem particles;
+    [SerializeField] private PostRunStatsMenuUI postRunStats;
     private EventSystem _eventSystem;
     
     private int _embersAmt;
@@ -65,14 +65,16 @@ public class EndDoor : MonoBehaviour
         _embersDeposited += _embersAmt;
         emberCount.text = $"*~ 0";
         embersDepositedCount.text = $"*~ {_embersDeposited} / {embersRequiredCount}";
-        
-        SaveSystem.Save();
 
         // Unlock true ending
         if (_embersDeposited >= embersRequiredCount)
             StartCoroutine(OpenDoorAfterDelay());
+        else
+            ShowEndRunButton();
         
         offeringButton.SetActive(false);
+        
+        SaveSystem.Load();
     }
 
     public void GoToRealEnding()
@@ -80,9 +82,9 @@ public class EndDoor : MonoBehaviour
         SceneManagement.SwapScene(endingSceneName, 1f, 0.5f, endingFadeColor);
     }
 
-    public void GoToPostRunStats()
+    public void ShowPostRunStatsScreen()
     {
-        SceneManagement.SwapScene(postRunStatsScene, 1f, 0.5f, endingFadeColor);
+        StartCoroutine(ShowStatsScreenAfterDelay());
     }
 
     public void Save(ref SessionData data)
@@ -97,8 +99,19 @@ public class EndDoor : MonoBehaviour
         _eventSystem.SetSelectedGameObject(button.gameObject);
     }
 
+    private IEnumerator ShowStatsScreenAfterDelay()
+    {
+        endRunButton.SetActive(false);
+        yield return new WaitForSeconds(0.2f);
+        
+        postRunStats.ShowMenu("ETERNAL FLAME REINVIGORATED");
+        
+        SaveSystem.Save();
+    }
+    
     private IEnumerator OpenDoorAfterDelay()
     {
+        endRunButton.SetActive(false);
         yield return new WaitForSeconds(1f);
         doorImage.sprite = openedDoor;
         yield return new WaitForSeconds(0.5f);

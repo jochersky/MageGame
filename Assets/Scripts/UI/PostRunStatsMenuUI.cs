@@ -14,7 +14,8 @@ public class PostRunStatsMenuUI : MonoBehaviour
     [SerializeField] private Image characterPortrait;
     [SerializeField] private TextMeshProUGUI characterNameText;
     [SerializeField] private GameObject spellsGrid;
-    [SerializeField] private GameObject retryButton;
+    [SerializeField] private GameObject quickPlayButton;
+    [SerializeField] private string mainMenuScene;
     private GameObject[] _postRunSpellIcons = Array.Empty<GameObject>();
     private EventSystem _eventSystem;
     
@@ -22,27 +23,31 @@ public class PostRunStatsMenuUI : MonoBehaviour
     [SerializeField] private Sprite pyroPortrait;
     [SerializeField] private Sprite houndPortrait;
     [SerializeField] private Sprite wardenPortrait;
-
-    private void Awake()
+    
+    private void Start()
     {
+        _eventSystem = FindFirstObjectByType<EventSystem>();
+        menuUI.SetActive(false);
+        
         // Get reference to all spell icons in grid
         _postRunSpellIcons = new GameObject[spellsGrid.transform.childCount];
         for (int i = 0; i < spellsGrid.transform.childCount; i++)
             _postRunSpellIcons[i] = spellsGrid.transform.GetChild(i).gameObject;
     }
     
-    private void Start()
-    {
-        _eventSystem = FindFirstObjectByType<EventSystem>();
-        menuUI.SetActive(false);
-    }
-    
     public void ShowMenu(string runOutcome)
     {
         UpdateInfo();
         runOutcomeText.text = runOutcome;
-        _eventSystem.SetSelectedGameObject(retryButton);
+        _eventSystem.SetSelectedGameObject(quickPlayButton);
         menuUI.SetActive(true);
+    }
+
+    public void OnReturnPressed()
+    {
+        SaveSystem.ResetToStartingSaveState(); 
+        
+        SceneManagement.SwapScene(mainMenuScene);
     }
 
     private void UpdateInfo()
@@ -89,6 +94,7 @@ public class PostRunStatsMenuUI : MonoBehaviour
                 if (spellIconGO.TryGetComponent<Image>(out var image))
                 {
                     Sprite spellSprite = InventoryManager.Instance.SpellDictionary.GetConfig(itemData.spells[i].name).icon;
+                    Debug.Log(itemData.spells[i].name);
                     image.sprite = spellSprite;
                     image.enabled = true;
                 } 

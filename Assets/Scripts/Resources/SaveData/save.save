@@ -1,20 +1,20 @@
 {
     "sessionData": {
-        "characterType": 0,
-        "currentStage": "",
-        "runSeed": 0,
-        "runTime": 0.0,
+        "characterType": 2,
+        "currentStage": "1",
+        "runSeed": -99577817,
+        "runTime": 168.33445739746095,
         "enemiesSlain": 0,
         "damageTaken": 0,
         "moneyCollected": 0,
         "wishesMade": 0,
-        "embersDeposited": 0
+        "embersDeposited": 3100
     },
     "playerData": {
         "healthAmt": 0,
-        "manaAmt": 0,
-        "moneyAmt": 0,
-        "emberAmt": 0,
+        "manaAmt": 100,
+        "moneyAmt": 7,
+        "emberAmt": 5075,
         "healthWishCount": 0,
         "manaWishCount": 0
     },
@@ -37,7 +37,7 @@
         }
     },
     "gameSaveData": {
-        "successfulRuns": 5,
-        "trueSuccessfulRuns": 0
+        "successfulRuns": 7,
+        "trueSuccessfulRuns": 8
     }
 }

@@ -188,30 +188,33 @@ public class GameManager : MonoBehaviour
             case CharacterType.Hound: characterInfo = houndInfo; break;
             case CharacterType.Warden: characterInfo = wardenInfo; break;
         }
-        
-        if (characterInfo.startingConsumable1)
+
+        if (characterInfo)
         {
-            InventoryManager.Instance.AddItem(characterInfo.startingConsumable1, 5);
-            InventoryManager.Instance.AddConsumableListItem(Instantiate(listItemPrefab), characterInfo.startingConsumable1);
-        }
-        if (characterInfo.startingConsumable2)
-        {
-            InventoryManager.Instance.AddItem(characterInfo.startingConsumable2, 5);
-            InventoryManager.Instance.AddConsumableListItem(Instantiate(listItemPrefab), characterInfo.startingConsumable2);
-        }
-        if (characterInfo.startingSpell1)
-        {
-            // InventoryManager.Instance.AddItem(characterInfo.startingSpell1, 0);
-            InventoryManager.Instance.AddSpellListItem(Instantiate(listItemPrefab), characterInfo.startingSpell1);
-        }
-        if (characterInfo.startingSpell2)
-        {
-            // InventoryManager.Instance.AddItem(characterInfo.startingSpell2, 0);
-            InventoryManager.Instance.AddSpellListItem(Instantiate(listItemPrefab), characterInfo.startingSpell2);
+            if (characterInfo.startingConsumable1)
+            {
+                InventoryManager.Instance.AddItem(characterInfo.startingConsumable1, 5);
+                InventoryManager.Instance.AddConsumableListItem(Instantiate(listItemPrefab), characterInfo.startingConsumable1);
+            }
+            if (characterInfo.startingConsumable2)
+            {
+                InventoryManager.Instance.AddItem(characterInfo.startingConsumable2, 5);
+                InventoryManager.Instance.AddConsumableListItem(Instantiate(listItemPrefab), characterInfo.startingConsumable2);
+            }
+            if (characterInfo.startingSpell1)
+            {
+                // InventoryManager.Instance.AddItem(characterInfo.startingSpell1, 0);
+                InventoryManager.Instance.AddSpellListItem(Instantiate(listItemPrefab), characterInfo.startingSpell1);
+            }
+            if (characterInfo.startingSpell2)
+            {
+                // InventoryManager.Instance.AddItem(characterInfo.startingSpell2, 0);
+                InventoryManager.Instance.AddSpellListItem(Instantiate(listItemPrefab), characterInfo.startingSpell2);
+            }
         }
         
         // Reset health and mana values
-        Player.UpdateHealthAndMana();
+        Player?.UpdateHealthAndMana();
         
         // Reset money counter
         InventoryManager.Instance.UpdateMoney(-InventoryManager.Instance.GetMoneyCount());
