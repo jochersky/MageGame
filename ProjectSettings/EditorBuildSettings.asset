@@ -50,6 +50,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/PostRunStatsScene.unity
     guid: fe7b4d7149241684d91f0ea349e2636f
+  - enabled: 1
+    path: Assets/Scenes/Tutorial.unity
+    guid: 13de5c30bf424f4469dd3d7659a15cb1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

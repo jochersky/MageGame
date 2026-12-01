@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!43 &1668063379
+--- !u!43 &602742384
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -297,7 +297,7 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!43 &1687518900
+--- !u!43 &1668063379
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -519,6 +519,14 @@ PrefabInstance:
       propertyPath: m_ShadowMesh.m_Mesh
       value: 
       objectReference: {fileID: 1668063379}
+    - target: {fileID: 2002767167411813883, guid: 2d115855e83d0674194d6cc4748ad915, type: 3}
+      propertyPath: nextStage
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2002767167411813883, guid: 2d115855e83d0674194d6cc4748ad915, type: 3}
+      propertyPath: currentStage
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2414087994258535347, guid: 2d115855e83d0674194d6cc4748ad915, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

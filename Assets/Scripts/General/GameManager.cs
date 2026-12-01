@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PostRunStatsMenuUI postRunStatsMenuUI;
     [SerializeField] private GameObject listItemPrefab;
     [Header("Settings")] 
+    [SerializeField] private StageScenes nextStage;
     [SerializeField] private bool recordTimeInScene = true;
     [SerializeField] private bool recordSuccessfulRun;
     [SerializeField] private bool recordTrueSuccessfulRun;
@@ -51,6 +52,7 @@ public class GameManager : MonoBehaviour
     private int _moneyCollected;
     private int _wishesMade;
     private int[] _emberStats = { 0, 0 };
+    private StageScenes _lastStage;
     
     // References
     public static GameManager Instance { get; private set; }
@@ -62,6 +64,7 @@ public class GameManager : MonoBehaviour
     public FullScreenEffect FullScreenEffect => fullScreenEffect;
     public PostRunStatsMenuUI PostRunStatsMenuUI => postRunStatsMenuUI;
     public EquippedUI EquippedUI => equippedUI;
+    public StageScenes LastStage => _lastStage;
     
     public CharacterType CharacterType { get; set; }
     public int EnemiesSlain { get => _enemiesSlain; set => _enemiesSlain = value; }
@@ -260,6 +263,7 @@ public class GameManager : MonoBehaviour
             recordTrueSuccessfulRun = false;
             gameSaveData.trueSuccessfulRuns++;
         }
+        data.lastStage = nextStage;
     }
 
     public void Load(ref SaveSystem.SaveData data)
@@ -274,6 +278,7 @@ public class GameManager : MonoBehaviour
         // load for runTime unnecessary since it gets overridden to capture current time
         _emberStats[0] = data.playerData.emberAmt;
         _emberStats[1] = data.sessionData.embersDeposited;
+        _lastStage = data.sessionData.lastStage;
     }
 
     private void ConnectStatUpdates()
@@ -321,6 +326,7 @@ public struct SessionData
     public int moneyCollected;
     public int wishesMade;
     public int embersDeposited;
+    public StageScenes lastStage;
 }
 
 [System.Serializable]
