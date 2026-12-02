@@ -87,7 +87,6 @@ public class Sellable : MonoBehaviour
         display.enabled = false;
         priceObject.SetActive(false);
         outline.enabled = false;
-
     }
 
     void OnTriggerEnter2D(Collider2D other)

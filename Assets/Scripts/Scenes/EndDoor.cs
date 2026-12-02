@@ -39,7 +39,7 @@ public class EndDoor : MonoBehaviour
         _embersDeposited = GameManager.Instance.EmberStats[1];
 
         emberCount.text = $"*~ {_embersAmt}";
-        embersDepositedCount.text = $"*~ {_embersDeposited} / {embersRequiredCount}";
+        embersDepositedCount.text = $"*~ {_embersDeposited % embersRequiredCount} / {embersRequiredCount}";
         
         endDoorNPC.InitiateDialogue();
     }
@@ -64,7 +64,8 @@ public class EndDoor : MonoBehaviour
         
         _embersDeposited += _embersAmt;
         emberCount.text = $"*~ 0";
-        embersDepositedCount.text = $"*~ {_embersDeposited} / {embersRequiredCount}";
+        // int displayedAmt = _embersDeposited % // TODO: fix math for displaying new embers deposited amount
+        embersDepositedCount.text = $"*~ {_embersDeposited % embersRequiredCount} / {embersRequiredCount}";
 
         // Unlock true ending
         if (_embersDeposited >= embersRequiredCount)

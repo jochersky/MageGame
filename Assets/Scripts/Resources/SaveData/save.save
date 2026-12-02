@@ -1,57 +1,55 @@
 {
     "sessionData": {
-        "characterType": 3,
-        "currentStage": "2",
-        "runSeed": -1424641631,
-        "runTime": 792.1530151367188,
+        "characterType": 2,
+        "currentStage": "1",
+        "runSeed": -1528894020,
+        "runTime": 2738.1025390625,
         "enemiesSlain": 0,
         "damageTaken": 0,
         "moneyCollected": 0,
+        "moneySpent": 0,
         "wishesMade": 0,
-        "embersDeposited": 0,
-        "lastStage": 3
+        "embersDeposited": 250,
+        "lastStage": 0,
+        "savedToProfile": false
     },
     "playerData": {
-        "healthAmt": 8,
+        "healthAmt": 1,
         "manaAmt": 75,
-        "moneyAmt": 0,
-        "emberAmt": 525,
+        "moneyAmt": 1,
+        "emberAmt": 5100,
         "healthWishCount": 0,
         "manaWishCount": 0
     },
     "inventoryData": {
-        "spells": [
-            {
-                "name": "Feathery Dive"
-            }
-        ],
+        "spells": [],
         "equippedSpell1": {
             "name": ""
         },
         "equippedSpell2": {
             "name": ""
         },
-        "consumables": [
-            {
-                "name": "Sol Stone",
-                "count": 5
-            },
-            {
-                "name": "Rope",
-                "count": 5
-            }
-        ],
+        "consumables": [],
         "equippedConsumable1": {
-            "name": "Sol Stone",
+            "name": "",
             "count": 0
         },
         "equippedConsumable2": {
-            "name": "Rope",
+            "name": "",
             "count": 0
         }
     },
     "gameSaveData": {
-        "successfulRuns": 0,
-        "trueSuccessfulRuns": 0
+        "attemptedRuns": 0,
+        "wardenSuccesses": 0,
+        "pyromancerSuccesses": 0,
+        "houndSuccesses": 0,
+        "totalEmbersDeposited": 0,
+        "totalPlayTime": 0.0,
+        "totalEnemiesSlain": 0,
+        "totalDamageTaken": 0,
+        "totalMoneyCollected": 0,
+        "totalMoneySpent": 0,
+        "totalWishesMade": 0
     }
 }

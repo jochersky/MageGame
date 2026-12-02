@@ -94,7 +94,6 @@ public class PostRunStatsMenuUI : MonoBehaviour
                 if (spellIconGO.TryGetComponent<Image>(out var image))
                 {
                     Sprite spellSprite = InventoryManager.Instance.SpellDictionary.GetConfig(itemData.spells[i].name).icon;
-                    Debug.Log(itemData.spells[i].name);
                     image.sprite = spellSprite;
                     image.enabled = true;
                 } 

@@ -62,6 +62,7 @@ public class SaveSystem
         if (GameManager.Instance.Player) GameManager.Instance.Player.Load(ref _saveData.playerData);
         if (InventoryManager.Instance) InventoryManager.Instance.Load(ref _saveData.inventoryData);
         if (GameManager.Instance.PostRunStatsMenuUI) GameManager.Instance.PostRunStatsMenuUI.Load(ref _saveData);
+        if (GameManager.Instance.StatsMenu) GameManager.Instance.StatsMenu.Load(ref _saveData);
     }
 
     public static void Delete()
@@ -72,6 +73,8 @@ public class SaveSystem
 
     public static void ResetToStartingSaveState()
     {
+        Debug.Log("reset to starting save state");
+        
         // Clear items and stats
         _saveData.inventoryData.spells = null;
         _saveData.inventoryData.equippedSpell1.name = "";
@@ -84,7 +87,26 @@ public class SaveSystem
         // Once items and stats cleared, add the starting stats and items for the chosen character
         if (GameManager.Instance) GameManager.Instance.ResetStatsAndItems();
         
+        _saveData.sessionData.savedToProfile = false;
+        
         // Save this fresh character
+        Save();
+    }
+
+    public static void ClearGameSaveData()
+    {
+        _saveData.gameSaveData.attemptedRuns = 0;
+        _saveData.gameSaveData.wardenSuccesses = 0;
+        _saveData.gameSaveData.pyromancerSuccesses = 0;
+        _saveData.gameSaveData.houndSuccesses = 0;
+        _saveData.gameSaveData.totalEmbersDeposited = 0;
+        _saveData.gameSaveData.totalPlayTime = 0;
+        _saveData.gameSaveData.totalEnemiesSlain = 0;
+        _saveData.gameSaveData.totalDamageTaken = 0;
+        _saveData.gameSaveData.totalMoneyCollected = 0;
+        _saveData.gameSaveData.totalMoneySpent = 0;
+        _saveData.gameSaveData.totalWishesMade = 0;
+
         Save();
     }
 }

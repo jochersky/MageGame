@@ -27,11 +27,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] private EquippedUI equippedUI;
     [SerializeField] private PostRunStatsMenuUI postRunStatsMenuUI;
     [SerializeField] private GameObject listItemPrefab;
+    [SerializeField] private StatsMenu statsMenu;
     [Header("Settings")] 
     [SerializeField] private StageScenes nextStage;
     [SerializeField] private bool recordTimeInScene = true;
     [SerializeField] private bool recordSuccessfulRun;
-    [SerializeField] private bool recordTrueSuccessfulRun;
     [Header("Debugging")]
     [SerializeField] private bool debug;
     [SerializeField] private GameObject debugPlayerObject;
@@ -40,6 +40,7 @@ public class GameManager : MonoBehaviour
     
     private bool _playerComponentLoaded = false;
     private bool _inventoryManagerLoaded = false;
+    private bool _playerDied = false;
     
     private CountdownTimer _loadTimer;
     
@@ -50,6 +51,7 @@ public class GameManager : MonoBehaviour
     private int _enemiesSlain;
     private int _damageTaken;
     private int _moneyCollected;
+    private int _moneySpent;
     private int _wishesMade;
     private int[] _emberStats = { 0, 0 };
     private StageScenes _lastStage;
@@ -63,6 +65,7 @@ public class GameManager : MonoBehaviour
     public InventoryUI InventoryUI => inventoryUI;
     public FullScreenEffect FullScreenEffect => fullScreenEffect;
     public PostRunStatsMenuUI PostRunStatsMenuUI => postRunStatsMenuUI;
+    public StatsMenu StatsMenu => statsMenu;
     public EquippedUI EquippedUI => equippedUI;
     public StageScenes LastStage => _lastStage;
     
@@ -180,7 +183,7 @@ public class GameManager : MonoBehaviour
         ResetStats();
         
         // Remove items from inventory
-        InventoryManager.Instance.ClearItemData();
+        InventoryManager.Instance?.ClearItemData();
         
         // Get character info to add starting items back to inventory
         CharacterInfo characterInfo = baseCharacterInfo;
@@ -220,7 +223,7 @@ public class GameManager : MonoBehaviour
         Player?.UpdateHealthAndMana();
         
         // Reset money counter
-        InventoryManager.Instance.UpdateMoney(-InventoryManager.Instance.GetMoneyCount());
+        InventoryManager.Instance?.UpdateMoney(-InventoryManager.Instance.GetMoneyCount());
     }
 
     private void ResetStats()
@@ -228,6 +231,7 @@ public class GameManager : MonoBehaviour
         _enemiesSlain = 0;
         _damageTaken = 0;
         _moneyCollected = 0;
+        _moneySpent = 0;
         _wishesMade = 0;
         _runSeed = 0;
         _runTime = 0;
@@ -246,6 +250,7 @@ public class GameManager : MonoBehaviour
         data.enemiesSlain = _enemiesSlain;
         data.damageTaken = _damageTaken;
         data.moneyCollected = _moneyCollected;
+        data.moneySpent = _moneySpent;
         data.wishesMade = _wishesMade;
         if (_mapGenerator)
         {
@@ -253,17 +258,42 @@ public class GameManager : MonoBehaviour
             data.runSeed = _mapGenerator.Seed;
         }
         if (recordTimeInScene) data.runTime += Time.time - _runTime;
-        if (recordSuccessfulRun)
+        if (!data.savedToProfile && (_playerDied || recordSuccessfulRun))
         {
+            SaveRunStatsToProfile(ref data, ref gameSaveData, !_playerDied);
             recordSuccessfulRun = false;
-            gameSaveData.successfulRuns++;
-        }
-        if (recordTrueSuccessfulRun)
-        {
-            recordTrueSuccessfulRun = false;
-            gameSaveData.trueSuccessfulRuns++;
         }
         data.lastStage = nextStage;
+    }
+
+    private void SaveRunStatsToProfile(ref SessionData data, ref GameSaveData gameSaveData, bool successful)
+    {
+        // run stats
+        gameSaveData.attemptedRuns++;
+        
+        if (successful)
+        {
+            switch (CharacterType)
+            {
+                case CharacterType.Warden: gameSaveData.wardenSuccesses++; break;
+                case CharacterType.Pyromancer: gameSaveData.pyromancerSuccesses++; break;
+                case CharacterType.Hound: gameSaveData.houndSuccesses++; break;
+            }
+
+            // gameSaveData.totalEmbersDeposited += data.embersDeposited; // TODO: fix this stat
+        }
+
+        gameSaveData.totalPlayTime += data.runTime;
+        
+        // misc stats 
+        gameSaveData.totalEnemiesSlain += data.enemiesSlain;
+        gameSaveData.totalDamageTaken += data.damageTaken;
+        gameSaveData.totalMoneyCollected += data.moneyCollected;
+        gameSaveData.totalMoneySpent += data.moneySpent;
+        gameSaveData.totalEnemiesSlain += data.enemiesSlain;
+        gameSaveData.totalWishesMade += data.wishesMade;
+        
+        data.savedToProfile = true;
     }
 
     public void Load(ref SaveSystem.SaveData data)
@@ -272,12 +302,13 @@ public class GameManager : MonoBehaviour
         _enemiesSlain = data.sessionData.enemiesSlain;
         _damageTaken = data.sessionData.damageTaken;
         _moneyCollected = data.sessionData.moneyCollected;
+        _moneySpent = data.sessionData.moneySpent;
         _wishesMade = data.sessionData.wishesMade;
         _runSeed = data.sessionData.runSeed;
         _currentStage = data.sessionData.currentStage;
         // load for runTime unnecessary since it gets overridden to capture current time
         _emberStats[0] = data.playerData.emberAmt;
-        _emberStats[1] = data.sessionData.embersDeposited;
+        _emberStats[1] = data.gameSaveData.totalEmbersDeposited;
         _lastStage = data.sessionData.lastStage;
     }
 
@@ -285,7 +316,11 @@ public class GameManager : MonoBehaviour
     {
         // Enemies slain updated through setter
         PlayerHealth.OnDamageTaken += properties => { _damageTaken += properties.amount; };
-        InventoryManager.Instance.OnMoneyUpdated += updateAmt => { if (updateAmt > 0) _moneyCollected += updateAmt; };
+        InventoryManager.Instance.OnMoneyUpdated += updateAmt =>
+        {
+            if (updateAmt > 0) _moneyCollected += updateAmt;
+            else _moneySpent += -updateAmt;
+        };
         Player.OnWishMade += () => { _wishesMade++; };
 
         PlayerHealth.OnDeath += DeathSequence;
@@ -293,6 +328,7 @@ public class GameManager : MonoBehaviour
 
     private void DeathSequence()
     {
+        _playerDied = true;
         SaveSystem.Save();
         SaveSystem.Load();
         postRunStatsMenuUI.ShowMenu("YOU FOUND YOUR DEMISE...");
@@ -320,18 +356,32 @@ public struct SessionData
     public CharacterType characterType;
     public string currentStage;
     public int runSeed;
-    public float runTime;
+    public float runTime; // TODO: fix incorrect time values being stored
     public int enemiesSlain;
     public int damageTaken;
     public int moneyCollected;
+    public int moneySpent;
     public int wishesMade;
-    public int embersDeposited;
+    public int embersDeposited; // TODO: fix for ending and total data
     public StageScenes lastStage;
+    public bool savedToProfile;
 }
 
 [System.Serializable]
 public struct GameSaveData
 {
-    public int successfulRuns;
-    public int trueSuccessfulRuns;
+    // run stats
+    public int attemptedRuns;
+    public int wardenSuccesses;
+    public int pyromancerSuccesses;
+    public int houndSuccesses;
+    public int totalEmbersDeposited;
+    public float totalPlayTime;
+
+    // miscellaneous stats
+    public int totalEnemiesSlain;
+    public int totalDamageTaken;
+    public int totalMoneyCollected;
+    public int totalMoneySpent;
+    public int totalWishesMade;
 }
