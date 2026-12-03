@@ -47,13 +47,14 @@ public class MainMenu : MonoBehaviour
 
     private SceneDictionary _sceneDictionary;
 
+    private bool _continueAvailable = false;
+    
     private void Start() 
     {
         _sceneDictionary = new();
 
         // When playing for the first time, skip the main menu
         // and go directly into the tutorial.
-        Debug.Log($"save data exists: {SaveSystem.SaveDataExists()}");
         
         bool goToTutorial = !skipTutorial && !SaveSystem.SaveDataExists();
 
@@ -70,22 +71,23 @@ public class MainMenu : MonoBehaviour
         else
         {
             playButton.onClick.AddListener(() => ShowNewMenu(mainMenu, playSubMenu, playSubMenuSelected));
+            playButton.onClick.AddListener(SetupContinueButton);
             
-            bool continueAvailable = GameManager.Instance.LastStage != StageScenes.DUNGEON1;
-            continueButton.interactable = continueAvailable;
-            if (continueAvailable)
-            {
-                string stageSceneName = _sceneDictionary.GetSceneName(GameManager.Instance.LastStage);
-                continueButton.onClick.AddListener(() => OnSceneButtonPressed(stageSceneName));
-            }
+            // bool continueAvailable = GameManager.Instance.LastStage != StageScenes.DUNGEON1;
+            // continueButton.interactable = continueAvailable;
+            // if (continueAvailable)
+            // {
+            //     string stageSceneName = _sceneDictionary.GetSceneName(GameManager.Instance.LastStage);
+            //     continueButton.onClick.AddListener(() => OnSceneButtonPressed(stageSceneName));
+            // }
             newGameButton.onClick.AddListener(OnNewGamePressed);
-            // continueButton.onClick.AddListener(() => OnSceneButtonPressed(loadGameScene));
             tutorialButton.onClick.AddListener(() => OnSceneButtonPressed(tutorialScene));
             playBackButton.onClick.AddListener(() => ShowNewMenu(playSubMenu, mainMenu, mainSelected));
             
             overwriteButton.onClick.AddListener(SaveSystem.ResetToStartingSaveState);
             overwriteButton.onClick.AddListener(() => OnSceneButtonPressed(newGameScene));
             overwriteBackButton.onClick.AddListener(() => ShowNewMenu(overwritePopUp, playSubMenu, playSubMenuSelected));
+
         }
         
         settingsButton.onClick.AddListener(() => ShowNewMenu(mainMenu, settingsSubMenu, settingsSubMenuSelected));
@@ -102,7 +104,7 @@ public class MainMenu : MonoBehaviour
 
     private void OnNewGamePressed() {
         // No saved game detected
-        if (GameManager.Instance.LastStage == StageScenes.DUNGEON1) {
+        if (!_continueAvailable) {
             SaveSystem.ResetToStartingSaveState();
             OnSceneButtonPressed(newGameScene);
         }
@@ -112,22 +114,23 @@ public class MainMenu : MonoBehaviour
         }
     }
 
+    private void SetupContinueButton()
+    {
+        _continueAvailable = GameManager.Instance.LastStage != StageScenes.END;
+        continueButton.interactable = _continueAvailable;
+        if (_continueAvailable)
+        {
+            string stageSceneName = _sceneDictionary.GetSceneName(GameManager.Instance.LastStage);
+            continueButton.onClick.AddListener(() => OnSceneButtonPressed(stageSceneName));
+        }
+    }
+
     private void OnClearStatsPressed()
     {
-        // TODO: actually clear stats
         SaveSystem.ClearGameSaveData();
         SaveSystem.Load();
         
         ShowNewMenu(clearStatsSubMenu, statsSubMenu, statsBackButton.gameObject);
-    }
-
-    private void ToggleContinueButton()
-    {
-        
-        if (GameManager.Instance.LastStage == StageScenes.DUNGEON1)
-        {
-            continueButton.interactable = false;
-        }
     }
 
     private void ShowNewMenu(GameObject currentMenu, GameObject newMenu, GameObject objectToSelect)

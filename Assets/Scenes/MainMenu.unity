@@ -1577,9 +1577,8 @@ MonoBehaviour:
   listItemPrefab: {fileID: 0}
   statsMenu: {fileID: 415035522}
   nextStage: 0
-  recordTimeInScene: 0
+  recordTimeInScene: 1
   recordSuccessfulRun: 0
-  recordTrueSuccessfulRun: 0
   debug: 0
   debugPlayerObject: {fileID: 0}
 --- !u!4 &355978669

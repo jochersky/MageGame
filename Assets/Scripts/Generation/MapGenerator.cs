@@ -143,12 +143,13 @@ public class MapGenerator : MonoBehaviour
         room3s = Resources.LoadAll<Sprite>("Rooms/Room Style 3");
         room4s = Resources.LoadAll<Sprite>("Rooms/Room Style 4");
         NPCPrefabs = Resources.LoadAll<NPC>(NPCpath);
+        seed = GameManager.Instance.RunSeed;
         if (seed == 0)
         {
             randy = new System.Random();
             seed = randy.Next(int.MinValue, int.MaxValue);
             randy = new System.Random(seed);
-            
+            GameManager.Instance.RunSeed = seed;
         } else
         {
             randy = new System.Random(seed);

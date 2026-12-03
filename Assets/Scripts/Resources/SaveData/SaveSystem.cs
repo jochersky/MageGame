@@ -43,7 +43,7 @@ public class SaveSystem
         {
             GameManager.Instance.Save(ref _saveData.sessionData, ref _saveData.gameSaveData); 
             if (GameManager.Instance.Player) GameManager.Instance.Player.Save(ref _saveData.playerData);
-            if (GameManager.Instance.EndDoor) GameManager.Instance.EndDoor.Save(ref _saveData.sessionData);
+            if (GameManager.Instance.EndDoor) GameManager.Instance.EndDoor.Save(ref _saveData.gameSaveData);
         }
         if (InventoryManager.Instance) InventoryManager.Instance.Save(ref _saveData.inventoryData);
     }
@@ -73,8 +73,6 @@ public class SaveSystem
 
     public static void ResetToStartingSaveState()
     {
-        Debug.Log("reset to starting save state");
-        
         // Clear items and stats
         _saveData.inventoryData.spells = null;
         _saveData.inventoryData.equippedSpell1.name = "";

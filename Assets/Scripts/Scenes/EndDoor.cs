@@ -88,9 +88,9 @@ public class EndDoor : MonoBehaviour
         StartCoroutine(ShowStatsScreenAfterDelay());
     }
 
-    public void Save(ref SessionData data)
+    public void Save(ref GameSaveData data)
     {
-        data.embersDeposited = _embersDeposited;
+        data.totalEmbersDeposited = _embersDeposited;
     }
     
     private IEnumerator EnableButtonAfterDelay(Button button)
@@ -105,7 +105,8 @@ public class EndDoor : MonoBehaviour
         endRunButton.SetActive(false);
         yield return new WaitForSeconds(0.2f);
         
-        postRunStats.ShowMenu("ETERNAL FLAME REINVIGORATED");
+        // postRunStats.ShowMenu();
+        GameManager.Instance.WinSequence("ETERNAL FLAME REINVIGORATED");
         
         SaveSystem.Save();
     }

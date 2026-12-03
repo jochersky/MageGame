@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.TextCore.Text;
@@ -41,6 +42,9 @@ public class GameManager : MonoBehaviour
     private bool _playerComponentLoaded = false;
     private bool _inventoryManagerLoaded = false;
     private bool _playerDied = false;
+    private bool _savedToProfile = false;
+    private bool _saveTimeForStage = false;
+    private bool _resetTime = false;
     
     private CountdownTimer _loadTimer;
     
@@ -68,6 +72,9 @@ public class GameManager : MonoBehaviour
     public StatsMenu StatsMenu => statsMenu;
     public EquippedUI EquippedUI => equippedUI;
     public StageScenes LastStage => _lastStage;
+    public bool SavedToProfile => _savedToProfile;
+    public int RunSeed { get => _runSeed; set => _runSeed = value; }
+    public bool SaveTimeForStage {  get => _saveTimeForStage; set => _saveTimeForStage = value; }
     
     public CharacterType CharacterType { get; set; }
     public int EnemiesSlain { get => _enemiesSlain; set => _enemiesSlain = value; }
@@ -235,6 +242,8 @@ public class GameManager : MonoBehaviour
         _wishesMade = 0;
         _runSeed = 0;
         _runTime = 0;
+        _resetTime = true;
+        _saveTimeForStage = true;
     }
 
     public void LoadPlayerStatsAndItems()
@@ -255,15 +264,33 @@ public class GameManager : MonoBehaviour
         if (_mapGenerator)
         {
             data.currentStage = _mapGenerator.Level;
-            data.runSeed = _mapGenerator.Seed;
+            Debug.Log($"map gen seed: {_mapGenerator.Seed}");
+            _runSeed = _mapGenerator.Seed;
+            
         }
-        if (recordTimeInScene) data.runTime += Time.time - _runTime;
+        // Time recorded when scene marked as such and on final call to save when an exit door is reached
+        if (recordTimeInScene && _saveTimeForStage)
+        {
+            if (_resetTime)
+            {
+                data.runTime = 0;
+                _resetTime = false;
+            }
+            else
+            {
+                float timeToAdd = Time.time - _runTime;
+                Debug.Log("Time to add: " + timeToAdd);
+                data.runTime += timeToAdd;
+            }
+            _saveTimeForStage = false;
+        }
         if (!data.savedToProfile && (_playerDied || recordSuccessfulRun))
         {
             SaveRunStatsToProfile(ref data, ref gameSaveData, !_playerDied);
             recordSuccessfulRun = false;
         }
         data.lastStage = nextStage;
+        data.runSeed = _runSeed;
     }
 
     private void SaveRunStatsToProfile(ref SessionData data, ref GameSaveData gameSaveData, bool successful)
@@ -310,6 +337,7 @@ public class GameManager : MonoBehaviour
         _emberStats[0] = data.playerData.emberAmt;
         _emberStats[1] = data.gameSaveData.totalEmbersDeposited;
         _lastStage = data.sessionData.lastStage;
+        _savedToProfile = data.sessionData.savedToProfile;
     }
 
     private void ConnectStatUpdates()
@@ -329,16 +357,19 @@ public class GameManager : MonoBehaviour
     private void DeathSequence()
     {
         _playerDied = true;
+        _saveTimeForStage = true;
+        nextStage = StageScenes.END;
         SaveSystem.Save();
         SaveSystem.Load();
         postRunStatsMenuUI.ShowMenu("YOU FOUND YOUR DEMISE...");
     }
 
-    private void WinSequence()
+    public void WinSequence(string endingMessage)
     {
+        nextStage = StageScenes.END;
         SaveSystem.Save();
         SaveSystem.Load();
-        postRunStatsMenuUI.ShowMenu("TRIUMPH ACHIEVED !");
+        postRunStatsMenuUI.ShowMenu(endingMessage);
     }
 }
 
@@ -362,7 +393,6 @@ public struct SessionData
     public int moneyCollected;
     public int moneySpent;
     public int wishesMade;
-    public int embersDeposited; // TODO: fix for ending and total data
     public StageScenes lastStage;
     public bool savedToProfile;
 }

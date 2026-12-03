@@ -7,6 +7,7 @@ public enum StageScenes {
     JUNGLE2,
     ICECAVE1,
     ICECAVE2,
+    END
 }
 
 public class SceneDictionary

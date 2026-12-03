@@ -26,7 +26,8 @@ public class TrueEndingScene : MonoBehaviour
         continueButton.SetActive(false);
         yield return new WaitForSeconds(0.2f);
         
-        postRunStats.ShowMenu("BRINGING ABOUT A NEW AGE");
+        // postRunStats.ShowMenu("BRINGING ABOUT A NEW AGE");
+        GameManager.Instance.WinSequence("BRINGING ABOUT A NEW AGE");
         
         SaveSystem.Save();
     }

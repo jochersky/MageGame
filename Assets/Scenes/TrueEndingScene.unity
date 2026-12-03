@@ -229,11 +229,12 @@ MonoBehaviour:
   fullScreenEffect: {fileID: 0}
   inventoryUI: {fileID: 0}
   equippedUI: {fileID: 0}
-  postRunStatsMenuUI: {fileID: 0}
+  postRunStatsMenuUI: {fileID: 503456957}
   listItemPrefab: {fileID: 0}
+  statsMenu: {fileID: 0}
+  nextStage: 0
   recordTimeInScene: 0
   recordSuccessfulRun: 0
-  recordTrueSuccessfulRun: 1
   debug: 0
   debugPlayerObject: {fileID: 0}
 --- !u!4 &88583277
@@ -251,7 +252,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!43 &236483881
+--- !u!43 &213989578
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
