@@ -35,8 +35,6 @@ public class Player : MonoBehaviour
     
     private void Awake()
     {
-        // GameManager.Instance.Player = this;
-        
         _health = GetComponent<Health>();
         _spellManager = GetComponent<SpellManager>();
         _psm = GetComponent<PlayerStateMachine>();
@@ -46,17 +44,6 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
-        // _health = GetComponent<Health>();
-        // _spellManager = GetComponent<SpellManager>();
-        
-        // GameManager.Instance.PlayerHealth = _health;
-        // GameManager.Instance.SpellManager = _spellManager;
-
-        // _health.CurrentHealth = stats.health;
-        // _health.UpdateMaxHealth(stats.health);
-        // _spellManager.MaxMana = stats.mana;
-        // _spellManager.Mana = _spellManager.MaxMana;
-        
         UpdateHealthAndMana();
 
         float size = stats.lightRadiusSize + passiveSpellAffects.LightRadiusDiff;
@@ -111,18 +98,14 @@ public class Player : MonoBehaviour
         // Update the max stat values for when they're updated (i.e. when making wish)
         _health.UpdateMaxHealth((int)_psm.Stats.Health);
         _spellManager.UpdateMaxMana((int)_psm.Stats.Mana);
-        
-        // HealthBar.UpdateMaxValue((int)_psm.Stats.Health);
-        // ManaBar.UpdateMaxValue((int)_psm.Stats.Mana);
     }
 
     public void UpdateHealthAndMana()
     {
         _health.CurrentHealth = stats.health;
         _health.UpdateMaxHealth(stats.health);
-        _spellManager.Mana = _spellManager.MaxMana;
+        _spellManager.Mana = stats.mana;
         _spellManager.UpdateMaxMana(stats.mana);
-        _spellManager.MaxMana = stats.mana;
 
         // Connect events
         _health.OnMaxHealthChanged += max => HealthBar.UpdateMaxValue(max);

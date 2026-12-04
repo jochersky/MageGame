@@ -95,13 +95,17 @@ public class SpellManager : MonoBehaviour
 
     public void UpdateMana(int amount)
     {
-        _mana = Mathf.Clamp(_mana + amount, 0, maxMana);
-        OnManaChanged?.Invoke(_mana);
+        Mana = Mathf.Clamp(_mana + amount, 0, maxMana);
     }
 
     public void UpdateMaxMana(int amount)
     {
         maxMana = amount;
+        if (_mana > maxMana)
+        {
+            Mana = amount;
+        }
+        
         OnMaxManaChanged?.Invoke(maxMana);
     }
 

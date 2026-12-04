@@ -65,6 +65,6 @@ public class PauseMenu : MonoBehaviour
     public void OnQuitPressed()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(menuSceneName);
+        SceneManagement.SwapScene(menuSceneName);
     }
 }

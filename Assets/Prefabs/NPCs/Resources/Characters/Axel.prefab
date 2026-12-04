@@ -235,6 +235,7 @@ MonoBehaviour:
   spawnPoint: {x: 0, y: 0}
   activeActions:
   - Interact
+  - Move
   greetingLines:
   - Hail, friend. You look strong and capable. Perhaps you can aid me.
   - I seek to slay a mighty beast that lurks around here.

@@ -289,6 +289,7 @@ MonoBehaviour:
   spawnPoint: {x: 0, y: 0}
   activeActions:
   - Interact
+  - Move
   firstMeetLines:
   - Greetings. I am known as the Witness.
   - I oversee deals with dark forces of this world.

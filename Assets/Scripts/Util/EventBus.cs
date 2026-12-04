@@ -11,6 +11,9 @@ public class EventBus : MonoBehaviour
 
     public delegate void ChestOpened(bool chestInteractable);
     public event ChestOpened OnChestOpened;
+
+    public delegate void DialogueOptionsToggled(bool visible);
+    public event DialogueOptionsToggled OnDialogueOptionsToggled;
     
     private void Awake()
     {
@@ -39,5 +42,10 @@ public class EventBus : MonoBehaviour
     public void HandleChestOpened(bool chestInteractable) 
     {
         OnChestOpened?.Invoke(chestInteractable);    
+    }
+
+    public void HandleDialogueOptionsToggled(bool visible)
+    {
+        OnDialogueOptionsToggled?.Invoke(visible);
     }
 }

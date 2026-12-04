@@ -164,6 +164,7 @@ MonoBehaviour:
   spawnPoint: {x: 0, y: 0}
   activeActions:
   - Interact
+  - Move
   successLines:
   - Oh, you did it!
   - Thank you so mush!

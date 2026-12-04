@@ -288,6 +288,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
   spriteRenderer: {fileID: 0}
+  otherSprites: []
   _flashSpeedCurve:
     serializedVersion: 2
     m_Curve:
@@ -5255,6 +5256,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   damageAmt: 2
+  source: 
   cameraShakeAmt: 1
   cameraShakeDuration: 0.5
   knockBackForce: 25
@@ -5387,7 +5389,6 @@ MonoBehaviour:
   explosionRadius: {fileID: 7826872666365487292}
   explosionParticles: {fileID: 5383477053552187149}
   explodeTime: 3
-  flashSpeed: 1
   explosionEffect: {fileID: 972232029763160173, guid: ce1ce37bcb7fc304ea6bfd9e5427563f, type: 3}
 --- !u!1 &7998572574467773109
 GameObject:

@@ -136,6 +136,7 @@ public class NPC : MonoBehaviour
                 {
                     dBox.AddDialogueOption(key, currentDialogueOptions[key]);
                 }
+                EventBus.Instance.HandleDialogueOptionsToggled(false);
                 currentDialogueOptions.Clear();
 
                 // Sets UI selection to first dialogue option
@@ -143,6 +144,7 @@ public class NPC : MonoBehaviour
                 {
                     GameObject firstDialogueOptionGO = dialogueOptions.transform.GetChild(0).gameObject;
                     _eventSystem.SetSelectedGameObject(firstDialogueOptionGO);
+                    EventBus.Instance.HandleDialogueOptionsToggled(true);
                 }
             }
         } else
@@ -188,6 +190,7 @@ public class NPC : MonoBehaviour
         dialogueBox.SetActive(false);
         
         _lineIdx = 0;
+        EventBus.Instance.HandleDialogueOptionsToggled(false);
         OnStoppedTalking?.Invoke();
     }
 

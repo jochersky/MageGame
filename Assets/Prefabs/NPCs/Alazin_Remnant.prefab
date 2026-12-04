@@ -236,6 +236,7 @@ MonoBehaviour:
   spawnPoint: {x: 0, y: 0}
   activeActions:
   - Interact
+  - Move
 --- !u!1 &8628718579534548770
 GameObject:
   m_ObjectHideFlags: 0

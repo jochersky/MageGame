@@ -36,10 +36,10 @@ public class EndDoor : MonoBehaviour
         endDoorNPC.OnStoppedTalking += ShowOfferingButton;
         
         _embersAmt = GameManager.Instance.EmberStats[0];
-        _embersDeposited = GameManager.Instance.EmberStats[1];
+        _embersDeposited = GameManager.Instance.EmberStats[1] % embersRequiredCount;
 
         emberCount.text = $"*~ {_embersAmt}";
-        embersDepositedCount.text = $"*~ {_embersDeposited % embersRequiredCount} / {embersRequiredCount}";
+        embersDepositedCount.text = $"*~ {_embersDeposited} / {embersRequiredCount}";
         
         endDoorNPC.InitiateDialogue();
     }
@@ -64,8 +64,7 @@ public class EndDoor : MonoBehaviour
         
         _embersDeposited += _embersAmt;
         emberCount.text = $"*~ 0";
-        // int displayedAmt = _embersDeposited % // TODO: fix math for displaying new embers deposited amount
-        embersDepositedCount.text = $"*~ {_embersDeposited % embersRequiredCount} / {embersRequiredCount}";
+        embersDepositedCount.text = $"*~ {_embersDeposited} / {embersRequiredCount}";
 
         // Unlock true ending
         if (_embersDeposited >= embersRequiredCount)
@@ -80,6 +79,7 @@ public class EndDoor : MonoBehaviour
 
     public void GoToRealEnding()
     {
+        SaveSystem.Save();
         SceneManagement.SwapScene(endingSceneName, 1f, 0.5f, endingFadeColor);
     }
 
@@ -90,7 +90,7 @@ public class EndDoor : MonoBehaviour
 
     public void Save(ref GameSaveData data)
     {
-        data.totalEmbersDeposited = _embersDeposited;
+        data.totalEmbersDeposited += _embersDeposited;
     }
     
     private IEnumerator EnableButtonAfterDelay(Button button)

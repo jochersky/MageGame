@@ -279,7 +279,6 @@ public class GameManager : MonoBehaviour
             else
             {
                 float timeToAdd = Time.time - _runTime;
-                Debug.Log("Time to add: " + timeToAdd);
                 data.runTime += timeToAdd;
             }
             _saveTimeForStage = false;

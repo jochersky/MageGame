@@ -254,6 +254,7 @@ MonoBehaviour:
   spawnPoint: {x: 0, y: 0}
   activeActions:
   - Interact
+  - Move
 --- !u!1001 &3826468038402518173
 PrefabInstance:
   m_ObjectHideFlags: 0

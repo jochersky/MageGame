@@ -27,11 +27,12 @@ public class DamageFlash : MonoBehaviour
         _material = spriteRenderer.material;
 
         _otherMaterials = new Material[otherSprites.Length];
-        if (_otherMaterials.Length <= 0) return;
         
         // Get material references
-        for (int i = 0; i < otherSprites.Length; i++)
-            _otherMaterials[i] =  otherSprites[i].material;
+        if (_otherMaterials?.Length > 0)
+        {
+            for (int i = 0; i < otherSprites.Length; i++) _otherMaterials[i] = otherSprites[i].material;
+        }
     }
 
     public void StartFlash()
@@ -43,8 +44,10 @@ public class DamageFlash : MonoBehaviour
     {
         // Set color
         if (_material) _material.SetColor(_flashColorHash, flashColor);
-        foreach (Material material in _otherMaterials)
-            material.SetColor(_flashColorHash, flashColor);
+        if (_otherMaterials?.Length > 0)
+        {
+            foreach (Material material in _otherMaterials) material.SetColor(_flashColorHash, flashColor);
+        }
         
         // Dissipate color over time
         float timer = 0f;
@@ -54,9 +57,11 @@ public class DamageFlash : MonoBehaviour
             float currentFlashAmount = Mathf.Lerp(1f, _flashSpeedCurve.Evaluate(timer), timer / flashTime);
             
             if (_material) _material.SetFloat(_flashAmountHash, currentFlashAmount);
-            foreach (Material material in _otherMaterials)
-                material.SetFloat(_flashAmountHash, currentFlashAmount);
-            
+            if (_otherMaterials?.Length > 0)
+            {
+                foreach (Material material in _otherMaterials) material.SetFloat(_flashAmountHash, currentFlashAmount);
+            }
+
             yield return null;
         }
         OnDamageFlashComplete?.Invoke();

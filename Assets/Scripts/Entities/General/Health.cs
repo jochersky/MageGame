@@ -66,8 +66,7 @@ public class Health : MonoBehaviour
         maxHealth = amount;
         if (_currentHealth > maxHealth)
         {
-            _currentHealth = maxHealth;
-            OnHealthChanged?.Invoke(_currentHealth);
+            CurrentHealth = maxHealth;
         }
         
         OnMaxHealthChanged?.Invoke(maxHealth);

@@ -25,6 +25,7 @@ public class InputIconDictionary
         _keyboardIcons["Interact"] = Resources.Load<Sprite>("Data/ControlIcons/Keyboard/keyboard_e");
         _keyboardIcons["Dodge"] = Resources.Load<Sprite>("Data/ControlIcons/Keyboard/keyboard_shift");
         _keyboardIcons["Jump"] = Resources.Load<Sprite>("Data/ControlIcons/Keyboard/keyboard_space");
+        _keyboardIcons["Navigate"] = Resources.Load<Sprite>("Data/ControlIcons/Keyboard/keyboard_left_right_arrow");
         
         _gamepadIcons["UseConsumable"] = Resources.Load<Sprite>("Data/ControlIcons/Gamepad/lb_outline");
         _gamepadIcons["SwitchConsumable"] = Resources.Load<Sprite>("Data/ControlIcons/Gamepad/dpad_north");
@@ -36,6 +37,7 @@ public class InputIconDictionary
         _gamepadIcons["Interact"] = Resources.Load<Sprite>("Data/ControlIcons/Gamepad/gp_west_outline");
         _gamepadIcons["Dodge"] = Resources.Load<Sprite>("Data/ControlIcons/Gamepad/gp_east_outline");
         _gamepadIcons["Jump"] = Resources.Load<Sprite>("Data/ControlIcons/Gamepad/gp_south_outline");
+        _gamepadIcons["Navigate"] = Resources.Load<Sprite>("Data/ControlIcons/Gamepad/dpad_west_east");
     }
 
     public Sprite GetIcon(ControlSchemeType type, string inputActionName)

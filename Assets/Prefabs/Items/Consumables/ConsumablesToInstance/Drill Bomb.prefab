@@ -506,7 +506,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18d7fc9bfbb117d4ba24429ed8b2ea1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
-  spriteRenderer: {fileID: 0}
+  spriteRenderer: {fileID: 8092838508830680063}
+  otherSprites: []
   _flashSpeedCurve:
     serializedVersion: 2
     m_Curve:
