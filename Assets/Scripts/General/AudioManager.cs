@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(AudioSource))]
 public class AudioManager : MonoBehaviour
@@ -9,6 +11,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] AudioSource audioSourcePrefab;
     [SerializeField] AudioClip background_music;
     [SerializeField] AudioSource musicManager;
+    private float _defaultMusicVolume;
     bool playingAudio;
     
     void Awake()
@@ -22,6 +25,8 @@ public class AudioManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        
+        _defaultMusicVolume = musicManager.volume;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -84,5 +89,16 @@ public class AudioManager : MonoBehaviour
         audioSource.PlayOneShot(audioSource.clip);
         yield return new WaitForSeconds(duration);
         playingAudio = false;
+    }
+
+    public void UpdateMusicManagerVolumeByAmt(float volumeAmt, bool overrideDefault = false)
+    {
+        float newValue = Mathf.Clamp(musicManager.volume + volumeAmt, 0f, 1f);
+        musicManager.volume = musicManager.volume > _defaultMusicVolume ? _defaultMusicVolume : newValue;
+    }
+
+    public void SetMusicManagerVolume(float newVolume)
+    {
+        musicManager.volume = newVolume;
     }
 }

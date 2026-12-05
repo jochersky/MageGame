@@ -6,10 +6,6 @@ using Debug = UnityEngine.Debug;
 
 public class SceneManagement : MonoBehaviour
 {
-    private AudioManager audioManager;
-    [SerializeField] AudioClip levelMusic;
-    [SerializeField] AudioManager audioManagerPrefab;
-    
     public static SceneManagement Instance { get; private set; }
 
     private void Awake()
@@ -22,16 +18,6 @@ public class SceneManagement : MonoBehaviour
         }
         Instance = this;
     }
-    
-    // void Start()
-    // {
-    //     audioManager = FindFirstObjectByType<AudioManager>();
-    //     if (audioManager == null)
-    //     {
-    //         audioManager = Instantiate(audioManagerPrefab);
-    //     }
-    //     audioManager.ChangeMusic(levelMusic);
-    // }
     
     private void OnEnable()
     {

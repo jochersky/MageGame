@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!43 &602742384
+--- !u!43 &1022223508
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -523,6 +523,10 @@ PrefabInstance:
       propertyPath: nextStage
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 2002767167411813883, guid: 2d115855e83d0674194d6cc4748ad915, type: 3}
+      propertyPath: sceneMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: 63e86a014ee026d4ea9df2789ddd591f, type: 3}
     - target: {fileID: 2002767167411813883, guid: 2d115855e83d0674194d6cc4748ad915, type: 3}
       propertyPath: currentStage
       value: 2

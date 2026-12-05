@@ -392,18 +392,7 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!114 &1656776505 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7056240466197580247, guid: 2d115855e83d0674194d6cc4748ad915, type: 3}
-  m_PrefabInstance: {fileID: 7498489397752913010}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91a70273f4feb2147a0d5edc9376f073, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
---- !u!43 &2056268059
+--- !u!43 &1442418028
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -581,6 +570,17 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!114 &1656776505 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7056240466197580247, guid: 2d115855e83d0674194d6cc4748ad915, type: 3}
+  m_PrefabInstance: {fileID: 7498489397752913010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91a70273f4feb2147a0d5edc9376f073, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &7498489397752913010
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -653,6 +653,10 @@ PrefabInstance:
       propertyPath: nextStage
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2002767167411813883, guid: 2d115855e83d0674194d6cc4748ad915, type: 3}
+      propertyPath: sceneMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: 741f5640508636d44a5fb84493d6d89b, type: 3}
     - target: {fileID: 2235209621730457283, guid: 2d115855e83d0674194d6cc4748ad915, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

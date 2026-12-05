@@ -7,6 +7,7 @@ public class SceneFadeManager : MonoBehaviour
     [SerializeField] private Image fadeOutImage;
     [Range(0.1f, 10f), SerializeField] private float defaultFadeOutSpeed = 5f;
     [Range(0.1f, 10f), SerializeField] private float defaultFadeInSpeed = 5f;
+    [Range(0.001f, 0.25f), SerializeField] private float musicFadeSpeed = 0.025f;
     private float _currFadeOutSpeed;
     private float _currFadeInSpeed;
     [SerializeField] private Color defaultFadeOutColor;
@@ -41,6 +42,8 @@ public class SceneFadeManager : MonoBehaviour
             {
                 _currFadeOutColor.a -= Time.deltaTime * _currFadeOutSpeed;
                 fadeOutImage.color = _currFadeOutColor;
+                
+                AudioManager.instance.UpdateMusicManagerVolumeByAmt(musicFadeSpeed);
             }
             else
             {
@@ -54,6 +57,7 @@ public class SceneFadeManager : MonoBehaviour
             {
                 _currFadeOutColor.a += Time.deltaTime * _currFadeInSpeed;
                 fadeOutImage.color = _currFadeOutColor;
+                AudioManager.instance.UpdateMusicManagerVolumeByAmt(-musicFadeSpeed);
             }
             else
             {
@@ -75,6 +79,7 @@ public class SceneFadeManager : MonoBehaviour
     {
         if (fadeOutImage.color.a < 1f) return;
         
+        AudioManager.instance.SetMusicManagerVolume(0f);
         IsFadingOut = true;
     }
 }

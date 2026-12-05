@@ -33,6 +33,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private StageScenes nextStage;
     [SerializeField] private bool recordTimeInScene = true;
     [SerializeField] private bool recordSuccessfulRun;
+    [SerializeField] private AudioClip sceneMusic;
     [Header("Debugging")]
     [SerializeField] private bool debug;
     [SerializeField] private GameObject debugPlayerObject;
@@ -146,6 +147,11 @@ public class GameManager : MonoBehaviour
         _mapGenerator = FindFirstObjectByType<MapGenerator>();
         
         _runTime = Time.time;
+    }
+
+    private void Start()
+    {
+        if (sceneMusic) AudioManager.instance.ChangeMusic(sceneMusic);
     }
 
     private void AssignPlayerAndReferences(GameObject playerGO)
